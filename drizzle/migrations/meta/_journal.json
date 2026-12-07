@@ -8,6 +8,13 @@
       "when": 1796619594948,
       "tag": "0000_company_manager_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796620061453,
+      "tag": "0001_document_storage_policies",
+      "breakpoints": true
     }
   ]
 }
