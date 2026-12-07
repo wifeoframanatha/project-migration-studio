@@ -83,9 +83,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kosha One — Professional services operations platform" },
+      { title: "Company Manager — Professional services operations platform" },
       { name: "description", content: "Run accounting, tax, legal and compliance services end to end: client requests, professional delivery, AI agents and billing." },
-      { property: "og:title", content: "Kosha One — Professional services operations platform" },
+      { property: "og:title", content: "Company Manager — Professional services operations platform" },
       { property: "og:description", content: "Client requests, professional delivery, AI agents and billing in one workspace." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

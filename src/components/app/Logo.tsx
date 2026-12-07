@@ -1,4 +1,4 @@
-export const APP_NAME = "Kosha One";
+export const APP_NAME = "Company Manager";
 
 export function LogoMark({ className = "size-7" }: { className?: string }) {
   return (

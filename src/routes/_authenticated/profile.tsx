@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { PageHeader, Panel, Pill } from "@/components/app/common";
 
 export const Route = createFileRoute("/_authenticated/profile")({
-  head: () => ({ meta: [{ title: "My profile — Kosha One" }] }),
+  head: () => ({ meta: [{ title: "My profile — Company Manager" }] }),
   component: ProfilePage,
 });
 

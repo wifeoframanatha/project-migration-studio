@@ -7,7 +7,7 @@ import { DataTable } from "@/components/app/DataTable";
 import { fmtDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/notifications")({
-  head: () => ({ meta: [{ title: "Notifications — Kosha One" }] }),
+  head: () => ({ meta: [{ title: "Notifications — Company Manager" }] }),
   component: NotificationsPage,
 });
 

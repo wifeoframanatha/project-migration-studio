@@ -18,6 +18,11 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedVendorRouteRouteImport } from './routes/_authenticated/vendor/route'
+import { Route as AuthenticatedAdminFinanceRouteImport } from './routes/_authenticated/admin/finance'
+import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
+import { Route as AuthenticatedAdminRequestsIdRouteImport } from './routes/_authenticated/admin/requests.$id'
+import { Route as AuthenticatedClientRequestsIdRouteImport } from './routes/_authenticated/client/requests.$id'
+import { Route as AuthenticatedVendorTasksIdRouteImport } from './routes/_authenticated/vendor/tasks.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -66,38 +71,83 @@ const AuthenticatedVendorRouteRoute =
     path: '/vendor',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminFinanceRoute =
+  AuthenticatedAdminFinanceRouteImport.update({
+    id: '/finance',
+    path: '/finance',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminSettingsRoute =
+  AuthenticatedAdminSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminRequestsIdRoute =
+  AuthenticatedAdminRequestsIdRouteImport.update({
+    id: '/requests/$id',
+    path: '/requests/$id',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedClientRequestsIdRoute =
+  AuthenticatedClientRequestsIdRouteImport.update({
+    id: '/requests/$id',
+    path: '/requests/$id',
+    getParentRoute: () => AuthenticatedClientRouteRoute,
+  } as any)
+const AuthenticatedVendorTasksIdRoute =
+  AuthenticatedVendorTasksIdRouteImport.update({
+    id: '/tasks/$id',
+    path: '/tasks/$id',
+    getParentRoute: () => AuthenticatedVendorRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/admin': typeof AuthenticatedAdminRouteRoute
-  '/client': typeof AuthenticatedClientRouteRoute
-  '/vendor': typeof AuthenticatedVendorRouteRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/client': typeof AuthenticatedClientRouteRouteWithChildren
+  '/vendor': typeof AuthenticatedVendorRouteRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/admin/finance': typeof AuthenticatedAdminFinanceRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/requests/$id': typeof AuthenticatedAdminRequestsIdRoute
+  '/client/requests/$id': typeof AuthenticatedClientRequestsIdRoute
+  '/vendor/tasks/$id': typeof AuthenticatedVendorTasksIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/admin': typeof AuthenticatedAdminRouteRoute
-  '/client': typeof AuthenticatedClientRouteRoute
-  '/vendor': typeof AuthenticatedVendorRouteRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/client': typeof AuthenticatedClientRouteRouteWithChildren
+  '/vendor': typeof AuthenticatedVendorRouteRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/admin/finance': typeof AuthenticatedAdminFinanceRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/requests/$id': typeof AuthenticatedAdminRequestsIdRoute
+  '/client/requests/$id': typeof AuthenticatedClientRequestsIdRoute
+  '/vendor/tasks/$id': typeof AuthenticatedVendorTasksIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRouteRoute
-  '/_authenticated/client': typeof AuthenticatedClientRouteRoute
-  '/_authenticated/vendor': typeof AuthenticatedVendorRouteRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/_authenticated/client': typeof AuthenticatedClientRouteRouteWithChildren
+  '/_authenticated/vendor': typeof AuthenticatedVendorRouteRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/admin/finance': typeof AuthenticatedAdminFinanceRoute
+  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/requests/$id': typeof AuthenticatedAdminRequestsIdRoute
+  '/_authenticated/client/requests/$id': typeof AuthenticatedClientRequestsIdRoute
+  '/_authenticated/vendor/tasks/$id': typeof AuthenticatedVendorTasksIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -110,6 +160,11 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/notifications'
     | '/profile'
+    | '/admin/finance'
+    | '/admin/settings'
+    | '/admin/requests/$id'
+    | '/client/requests/$id'
+    | '/vendor/tasks/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -120,6 +175,11 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/notifications'
     | '/profile'
+    | '/admin/finance'
+    | '/admin/settings'
+    | '/admin/requests/$id'
+    | '/client/requests/$id'
+    | '/vendor/tasks/$id'
   id:
     | '__root__'
     | '/'
@@ -131,6 +191,11 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/notifications'
     | '/_authenticated/profile'
+    | '/_authenticated/admin/finance'
+    | '/_authenticated/admin/settings'
+    | '/_authenticated/admin/requests/$id'
+    | '/_authenticated/client/requests/$id'
+    | '/_authenticated/vendor/tasks/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -204,22 +269,103 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVendorRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/finance': {
+      id: '/_authenticated/admin/finance'
+      path: '/finance'
+      fullPath: '/admin/finance'
+      preLoaderRoute: typeof AuthenticatedAdminFinanceRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/requests/$id': {
+      id: '/_authenticated/admin/requests/$id'
+      path: '/requests/$id'
+      fullPath: '/admin/requests/$id'
+      preLoaderRoute: typeof AuthenticatedAdminRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/client/requests/$id': {
+      id: '/_authenticated/client/requests/$id'
+      path: '/requests/$id'
+      fullPath: '/client/requests/$id'
+      preLoaderRoute: typeof AuthenticatedClientRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedClientRouteRoute
+    }
+    '/_authenticated/vendor/tasks/$id': {
+      id: '/_authenticated/vendor/tasks/$id'
+      path: '/tasks/$id'
+      fullPath: '/vendor/tasks/$id'
+      preLoaderRoute: typeof AuthenticatedVendorTasksIdRouteImport
+      parentRoute: typeof AuthenticatedVendorRouteRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminFinanceRoute: typeof AuthenticatedAdminFinanceRoute
+  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminRequestsIdRoute: typeof AuthenticatedAdminRequestsIdRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminFinanceRoute: AuthenticatedAdminFinanceRoute,
+    AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+    AuthenticatedAdminRequestsIdRoute: AuthenticatedAdminRequestsIdRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
+interface AuthenticatedClientRouteRouteChildren {
+  AuthenticatedClientRequestsIdRoute: typeof AuthenticatedClientRequestsIdRoute
+}
+
+const AuthenticatedClientRouteRouteChildren: AuthenticatedClientRouteRouteChildren =
+  {
+    AuthenticatedClientRequestsIdRoute: AuthenticatedClientRequestsIdRoute,
+  }
+
+const AuthenticatedClientRouteRouteWithChildren =
+  AuthenticatedClientRouteRoute._addFileChildren(
+    AuthenticatedClientRouteRouteChildren,
+  )
+
+interface AuthenticatedVendorRouteRouteChildren {
+  AuthenticatedVendorTasksIdRoute: typeof AuthenticatedVendorTasksIdRoute
+}
+
+const AuthenticatedVendorRouteRouteChildren: AuthenticatedVendorRouteRouteChildren =
+  {
+    AuthenticatedVendorTasksIdRoute: AuthenticatedVendorTasksIdRoute,
+  }
+
+const AuthenticatedVendorRouteRouteWithChildren =
+  AuthenticatedVendorRouteRoute._addFileChildren(
+    AuthenticatedVendorRouteRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRoute
-  AuthenticatedClientRouteRoute: typeof AuthenticatedClientRouteRoute
-  AuthenticatedVendorRouteRoute: typeof AuthenticatedVendorRouteRoute
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
+  AuthenticatedClientRouteRoute: typeof AuthenticatedClientRouteRouteWithChildren
+  AuthenticatedVendorRouteRoute: typeof AuthenticatedVendorRouteRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRoute,
-  AuthenticatedClientRouteRoute: AuthenticatedClientRouteRoute,
-  AuthenticatedVendorRouteRoute: AuthenticatedVendorRouteRoute,
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+  AuthenticatedClientRouteRoute: AuthenticatedClientRouteRouteWithChildren,
+  AuthenticatedVendorRouteRoute: AuthenticatedVendorRouteRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
